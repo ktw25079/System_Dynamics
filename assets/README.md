@@ -1,11 +1,17 @@
-# 결과 그림
+# UR3 작업 자세와 토크
 
-[torque_comparison.png](torque_comparison.png)는 같은 0–18.5 s 해석의 901개 저장 시각에서 토크 성분 선택을 수정하기 전후의 최대 절댓값을 비교합니다. 두 막대는 같은 N·m 축을 사용합니다. J2·J3·J4·J6은 TY에서 TZ로 변경했고 J1·J5는 TZ를 유지했습니다. 경로 변경이나 성능 향상을 비교한 그림이 아닙니다. [생성 코드](../scripts/plot_torque_comparison.py)
+<a href="../scripts/plot_poses.py"><picture><source media="(prefers-color-scheme: dark)" srcset="ur3_poses-dark.png"><img src="ur3_poses.png" width="100%" alt="관절각으로 복원한 네 시점의 파지와 이송 자세"></picture></a>
 
-[fig04_final_task_layout.png](fig04_final_task_layout.png)는 스크류 집기 → 수직 배치 → 베어링 정렬 → 삽입·그리퍼 후퇴 순서를 보여 주는 설명용 이미지입니다.
+[관절각 표](../data/joint_table.csv)와 모델의 회전축을 이용한 X–Z 평면 투영입니다. Y 방향 깊이가 생략돼 화면상 링크가 겹칠 수 있습니다.
 
-주황색은 스크류, 청록색은 베어링, 파란색 화살표는 이동 방향을 나타냅니다. AI로 제작한 개념도로 실제 해석 캡처나 동작 영상이 아닙니다. 실제 모델 구성과 해석 조건은 [모델 설명](../docs/model.md)을 참고하세요.
+<a href="../docs/torque_review.md"><picture><source media="(prefers-color-scheme: dark)" srcset="torque_comparison-dark.png"><img src="torque_comparison.png" width="100%" alt="기존 성분과 회전축 성분으로 읽은 최대 토크 비교"></picture></a>
 
-`joint_torque.png`는 [보관 시계열](../results/torque_timeseries.csv)의 로컬 TZ 토크를 표시합니다. 여섯 패널은 각각 다른 세로축 범위를 사용하며, 점은 절댓값 최대 샘플입니다. [생성 코드](../scripts/plot_torque.py)
+J2·J3·J4·J6의 모멘트 성분을 TY에서 TZ로 바꿨습니다. 두 막대는 같은 18.5초 해석 결과를 사용합니다.
 
-[프로젝트 개요](../README.md)
+<a href="../results/torque_timeseries.csv"><picture><source media="(prefers-color-scheme: dark)" srcset="joint_torque-dark.png"><img src="joint_torque.png" width="100%" alt="관절별 시간 이력과 최대 절댓값 발생 시점"></picture></a>
+
+주황색 점은 절댓값이 가장 큰 시점입니다. 세로축 범위는 관절마다 다릅니다.
+
+[그림 생성 방법](../scripts/README.md) · [기존 작업 순서 개념도](fig04_final_task_layout.png) · [프로젝트 개요](../README.md)
+
+기존 개념도는 작업 순서를 설명하기 위해 AI로 제작했습니다. 모델 형상과 해석 조건은 [모델 구성](../docs/model.md)에서 확인할 수 있습니다.
