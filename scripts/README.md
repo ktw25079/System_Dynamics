@@ -31,6 +31,16 @@ python3 scripts/postprocess_results.py --help
 
 [결과 파일](../results/README.md) · [계산 근거](../docs/torque_review.md) · [프로젝트 개요](../README.md)
 
+## 6축 실효 토크
+
+[작업 주기 계산](cycle_torque.py)은 6축의 시각이 각각 오름차순인지 확인하고 18.5초 동안 토크 제곱을 시간에 따라 적분합니다. 최대 토크와 발생 시각은 기존 계산표와 대조합니다.
+
+~~~bash
+python3 scripts/cycle_torque.py --check
+~~~
+
+`--check`를 빼면 [작업 주기별 출력](../results/cycle_torque.csv)을 다시 씁니다. [상승 구간 그래프](plot_shoulder.py)는 이 계산에서 J2의 최대값과 직전 표본을 찾아 표시합니다.
+
 ## 관절 자세와 토크 그래프
 
 [작업 자세](plot_poses.py)는 RMD의 관절 중심과 20개 자세의 관절각으로 공구 끝점과 파지점을 복원합니다. 두 좌표의 각 성분을 저장된 값과 대조해 차이가 0.00001 mm를 넘으면 중단합니다.
@@ -42,6 +52,7 @@ python3 -m pip install matplotlib numpy
 python3 scripts/plot_poses.py
 python3 scripts/plot_torque_comparison.py
 python3 scripts/plot_torque.py
+python3 scripts/plot_shoulder.py
 ~~~
 
 그림을 만들 때는 맑은 고딕이나 Noto Sans CJK KR 등 [지원하는 한글 글꼴](plot_style.py)이 필요합니다.
