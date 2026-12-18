@@ -31,14 +31,17 @@ python3 scripts/postprocess_results.py --help
 
 [결과 파일](../results/README.md) · [계산 근거](../docs/torque_review.md) · [프로젝트 개요](../README.md)
 
-## 토크 그래프
+## 관절 자세와 토크 그래프
 
-[plot_torque.py](plot_torque.py)는 보관 CSV에서 여섯 관절의 토크 그림을 생성합니다. 그래프 생성에만 Matplotlib이 필요하며 기존 결과 검사는 표준 라이브러리만 사용합니다.
+[작업 자세](plot_poses.py)는 RMD의 관절 중심과 20개 자세의 관절각으로 공구 끝점과 파지점을 복원합니다. 두 좌표의 각 성분을 저장된 값과 대조해 차이가 0.00001 mm를 넘으면 중단합니다.
 
-```bash
-python3 -m pip install matplotlib
-python3 scripts/plot_torque.py
+[최대 토크 비교](plot_torque_comparison.py)는 정정 전후의 요약 CSV를, [토크 시간 이력](plot_torque.py)은 저장된 TZ 시계열을 읽습니다. 각 스크립트는 밝은 화면과 어두운 화면용 PNG를 함께 만듭니다.
+
+~~~bash
+python3 -m pip install matplotlib numpy
+python3 scripts/plot_poses.py
 python3 scripts/plot_torque_comparison.py
-```
+python3 scripts/plot_torque.py
+~~~
 
-[plot_torque_comparison.py](plot_torque_comparison.py)는 [정정 전 요약](../data/original/motor_capacity_summary.csv)과 [현재 요약](../results/motor_capacity_summary.csv)을 같은 N·m 축에서 비교해 [README 대표 그래프](../assets/torque_comparison.png)를 만듭니다. 동일 해석의 성분 선택 정정이며, 시뮬레이션 성능 개선을 비교하지 않습니다. Windows에서는 설치된 명령에 따라 `python3` 대신 `python`을 사용합니다.
+그림을 만들 때는 맑은 고딕이나 Noto Sans CJK KR 등 [지원하는 한글 글꼴](plot_style.py)이 필요합니다.
