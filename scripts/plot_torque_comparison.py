@@ -1,12 +1,6 @@
 """Compare archived torque-component choices for the same simulation run."""
-from pathlib import Path
 import csv
-
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
-ROOT = Path(__file__).resolve().parents[1]
+from plot_style import ROOT, plt, save, theme
 
 
 def read_peaks(path):
@@ -24,23 +18,31 @@ def main():
         raise ValueError("Corrected torque must use local TZ for every joint")
     before = [float(old[j]["required_peak_abs_torque_Nm"]) for j in joints]
     after = [float(current[j]["required_peak_abs_torque_Nm"]) for j in joints]
-    fig, ax = plt.subplots(figsize=(11, 3.8), constrained_layout=True)
-    fig.set_facecolor("#ffffff")
-    for offset, values, color, label in [(-0.19, before, "#94a3b8", "Previous component choice"),
-                                        (0.19, after, "#176b91", "Corrected: local TZ")]:
-        bars = ax.bar([i + offset for i in range(6)], values, width=0.36, color=color, label=label)
-        ax.bar_label(bars, labels=[f"{v:.3f}" for v in values], padding=3, fontsize=10)
-    ax.set_xticks(range(6), [j.replace("_", "\n") for j in joints])
-    ax.set_ylabel("Sampled peak |torque| (N m)")
-    ax.set_ylim(0, 68)
-    ax.set_axisbelow(True)
-    ax.grid(axis="y", alpha=0.18)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(loc="upper right", frameon=False, fontsize=10)
-    ax.set_title("UR3 torque review | same 0-18.5 s run, 901 samples per joint", loc="left", pad=12)
-    fig.savefig(ROOT / "assets/torque_comparison.png", dpi=180, facecolor="white")
-    plt.close(fig)
-    print("assets/torque_comparison.png")
+    for dark in (False, True):
+        bg, ink, sub, line, blue, orange, teal = theme(dark)
+        fig = plt.figure(figsize=(11.5, 4.9), facecolor=bg)
+        fig.text(.042, .89, "UR3 관절별 최대 토크", fontsize=19, weight="bold", color=ink)
+        fig.text(.96, .89, "0–18.5 s     /     관절당 901개 시점", ha="right", color=sub)
+        ax = fig.add_axes([.068, .135, .886, .63], facecolor=bg)
+        ax.set_axisbelow(True)
+        ax.grid(axis="x", color=line)
+        ax.set_xlim(0, 61)
+        ax.set_ylim(5.6, -.6)
+        ax.spines[:].set_visible(False)
+        ax.tick_params(length=0, colors=sub, pad=9)
+        ax.set_yticks(range(6), ["J1", "J2", "J3", "J4", "J5", "J6"])
+        ax.set_xticks(range(0, 61, 10))
+        old_color = "#8EA6C1" if dark else "#8DA5BF"
+        for j, (a, b) in enumerate(zip(before, after)):
+            ax.barh(j-.14, a, .205, color=old_color, label="기존 성분" if not j else None)
+            ax.barh(j+.14, b, .205, color=blue, label="회전축 TZ" if not j else None)
+            label = f"{a:.3f}  →  {b:.3f}" if abs(a-b) > 1e-6 else f"{b:.3f}"
+            ax.text(max(a,b)+.85, j, label, va="center", fontsize=12, color=ink,
+                    weight="bold" if j == 1 else "normal")
+        ax.legend(frameon=False, ncol=2, loc="lower left", borderaxespad=0,
+                  bbox_to_anchor=(0, .99), labelcolor=sub, fontsize=11, handlelength=1.35)
+        ax.text(1, 1.04, "최대 절댓값 (N·m)", color=sub, ha="right", transform=ax.transAxes, fontsize=11)
+        save(fig, "torque_comparison", dark)
 
 
 if __name__ == "__main__":
