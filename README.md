@@ -18,7 +18,7 @@
 
 두 막대는 **동일한 18.5초 해석**의 901개 저장 시점을 비교한 결과입니다. J1과 J5는 처음부터 Z축을 사용했습니다.
 
-스크류를 잡고 대기한 1.932초에 J2 토크는 이미 49.190 N·m였습니다. 상승을 시작한 직후인 1.953초에 54.079 N·m로 **4.889 N·m** 더 커졌습니다. 자세를 유지하는 동안에도 큰 하중이 걸리는 구간입니다.
+스크류를 잡고 대기한 1.932초에 J2 토크는 이미 49.190 N·m였습니다. 상승을 시작한 직후인 1.953초에 54.079 N·m로 **4.889 N·m** 더 커졌습니다. 모델의 질량과 무게중심으로 [정지 토크를 따로 계산](docs/torque_review.md#정지-토크를-손계산으로-대조)해 보니 49.190 N·m였습니다. 이 중 **77.9%**가 그리퍼와 스크류의 무게에서 나왔습니다.
 
 [상승 전후 그래프와 계산 근거](docs/torque_review.md) · [6축 최대·실효 토크](results/cycle_torque.csv) · [정정 전 계산표](data/original/motor_capacity_summary.csv)
 
@@ -47,18 +47,21 @@
 
 ## 결과 다시 계산하기
 
-Python 3.10 이상에서 아래 명령을 실행하면 원시 출력을 다시 읽어 저장된 시계열·요약 CSV와 검증 JSON을 대조합니다. 추가 패키지는 필요 없습니다.
+Python 3.10 이상에서 아래 명령을 실행하면 원시 출력과 저장된 토크를 비교하고, 파지 전후 중력 토크를 검산합니다. 추가 패키지는 필요 없습니다.
 
 ```bash
 git clone https://github.com/ktw25079/System_Dynamics.git
 cd System_Dynamics
 python scripts/postprocess_results.py --check
 python scripts/cycle_torque.py --check
+python scripts/static_shoulder.py
 ```
 
 ```text
 PASS: six local-TZ requests, 901 samples per joint, 0-18.5 s; committed results match
 PASS: six joint peaks and time-weighted RMS torques
+...
+PASS: static shoulder moments at nine stored instants
 ```
 
 동작 재생이나 솔버 재실행에는 RecurDyn 2023과 원본 RDYN이 필요합니다. 수업에서 제공한 CAD의 재배포 권한이 불분명해 형상이 포함된 RDYN은 별도로 보관했습니다. [재해석 절차](docs/reproduction.md)
