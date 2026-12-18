@@ -1,31 +1,45 @@
-# UR3로 스크류를 세우고 베어링 끼우기
+# UR3 조립 경로 설계와 관절 토크 해석
 
-시스템동역학 수업에서 제공된 UR3 CAD를 바탕으로, 스크류를 세운 뒤 그 위로 베어링을 끼우는 경로를 RecurDyn으로 구성했습니다. 6개 관절의 모션과 부품을 잡고 놓는 시점을 정하고, Python으로 해석 결과를 읽어 어느 관절에 가장 큰 토크가 걸리는지 비교했습니다.
+스크류를 세우고 베어링을 끼우는 동안 어느 관절에 가장 큰 토크가 걸릴까요? 수업에서 제공한 UR3 CAD를 바탕으로 RecurDyn에서 6개 관절의 경로와 그리퍼 구속을 설계하고, Python으로 관절별 모멘트를 분석했습니다.
 
-![관절별 최대 토크 비교. 회전축을 기준으로 다시 읽으면 어깨 관절 J2가 가장 높다.](assets/torque_comparison.png)
+**어깨 관절 J2의 최대 토크는 54.079 N·m**였습니다. 스크류를 들어 올리기 시작한 1.953초의 해석값입니다.
 
-**어깨 관절(J2)의 두 막대를 보세요.** 같은 18.5초 해석의 901개 저장 시각에서 최대 절댓값은 Y축 성분으로 읽으면 6.093 N·m, 실제 회전축인 로컬 Z축으로 읽으면 54.079 N·m였습니다.
+[포트폴리오 PDF · 2쪽](docs/Portfolio.pdf) · [모델 정의](model/SystemDynamics_UR3_pick_place_screw_bearing.rmd) · [후처리 코드](scripts/postprocess_results.py) · [솔버 원본](results/solver/UR3_v81_clean_optimized.req)
 
-[모델의 조인트·모션 정의](model/SystemDynamics_UR3_pick_place_screw_bearing.rmd) · [토크 계산 코드](scripts/postprocess_results.py) · [솔버 원본 출력](results/solver/UR3_v81_clean_optimized.req) · [관절별 결과 CSV](results/motor_capacity_summary.csv)
+<a href="data/joint_table.csv"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ur3_poses-dark.png"><img src="assets/ur3_poses.png" width="100%" alt="스크류 파지와 배치, 베어링 정렬과 삽입의 4개 작업 자세"></picture></a>
 
-## 어느 관절에 가장 큰 토크가 걸렸나
+관절각으로 복원한 20개 자세 중 네 장면입니다. 주황색은 스크류 작업, 청록색은 베어링 작업의 파지점입니다. [자세 복원 코드](scripts/plot_poses.py)
 
-처음 계산한 표에서는 팔꿈치(J3)가 13.791 N·m로 가장 컸습니다. 모델을 다시 보니 네 관절에서 회전축 대신 Y축 모멘트를 읽고 있었습니다. 예를 들어 J2의 출력 기준은 192번 마커이고, 이 마커에서 관절이 도는 축은 Z축입니다.
+## 회전축을 확인하자 최대 토크가 걸리는 관절이 바뀌었습니다
 
-후처리 코드에서 각 출력의 기준 마커를 조인트 정의와 대조하고 Z축 성분을 읽도록 바꿨습니다. 같은 원본을 다시 계산하자 스크류를 집어 올리는 구간인 **1.953초에 J2가 54.079 N·m**로 가장 컸습니다. 이 값은 지정한 경로를 따를 때의 관절 출력축 토크입니다.
+처음에는 팔꿈치 J3가 **13.791 N·m**로 가장 컸습니다. 출력 기준을 모델과 대조해 보니 네 관절에서 회전축과 다른 방향의 모멘트를 읽고 있었습니다. J2의 경우 기준 마커 192의 Y축을 읽으면 6.093 N·m이고, 실제 회전축인 로컬 Z축을 읽으면 54.079 N·m입니다.
 
-[축을 고른 근거](docs/torque_review.md) · [처음 계산한 표](data/original/motor_capacity_summary.csv) · [6축 토크 시계열 그래프](assets/joint_torque.png)
+<a href="docs/torque_review.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/torque_comparison-dark.png"><img src="assets/torque_comparison.png" width="100%" alt="같은 18.5초 해석에서 모멘트 성분에 따른 최대 절댓값 비교"></picture></a>
 
-## 베어링을 어떻게 정렬했나
+두 막대는 **동일한 18.5초 해석**의 901개 저장 시점을 비교한 결과입니다. J1과 J5는 처음부터 Z축을 사용했습니다.
 
-스크류와 베어링에 각각 5개 경유점을 잡고, 집기와 놓기를 포함한 20개 자세를 관절 각도로 지정했습니다. 그리퍼는 하나의 강체로 모델링하고, 물체를 잡는 순간과 놓는 순간에 둘 사이의 구속을 켜고 껐습니다.
+[마커와 토크 계산식](docs/torque_review.md) · [기존 계산표](data/original/motor_capacity_summary.csv) · [회전축 기준 계산표](results/motor_capacity_summary.csv)
 
-| 그리퍼 목표 위치 | 시각 (s) | X (mm) | Y (mm) | Z (mm) |
+<details>
+<summary>관절별 시간 이력과 최대 토크 발생 시각</summary>
+
+<a href="results/torque_timeseries.csv"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/joint_torque-dark.png"><img src="assets/joint_torque.png" width="100%" alt="6축 회전축 토크의 시간 이력과 절댓값 최대 시점"></picture></a>
+
+각 점은 절댓값이 가장 큰 시점이며 부호는 토크 방향을 나타냅니다. 관절마다 세로축 범위가 다릅니다.
+
+</details>
+
+## 베어링의 중심을 유지하며 107 mm 하강
+
+스크류와 베어링에 각각 5개 경유점을 정하고, 파지와 해제 동작을 포함해 20개 자세를 지정했습니다. 베어링을 스크류 위에 정렬한 뒤 X와 Y를 유지하며 목표 높이만 낮췄습니다.
+
+| 그리퍼 파지점 목표 | 시각 (s) | X (mm) | Y (mm) | Z (mm) |
 | --- | ---: | ---: | ---: | ---: |
-| 베어링을 스크류 위에 정렬 | 14.25 | −250 | −245 | 341.7 |
-| 베어링을 끼우는 위치까지 하강 | 16.05 | −250 | −245 | 234.7 |
+| 스크류 상단 정렬 | 14.25 | −250 | −245 | 341.7 |
+| 중간 정렬 | 15.05 | −250 | −245 | 284.7 |
+| 삽입 위치 도달 | 16.05 | −250 | −245 | 234.7 |
 
-삽입 구간에서는 X와 Y를 고정하고 목표 높이만 107 mm 낮췄습니다. 베어링을 놓은 뒤의 움직임은 수직 가이드로 표현했습니다. 이 모델로 확인한 범위는 지정 경로의 운동과 관절 하중까지입니다.
+그리퍼는 단일 강체로 모델링하고 구속을 켜고 꺼서 부품을 잡고 놓았습니다. 해제 후 베어링은 수직 가이드를 따라 내려갑니다. 해석 범위는 지정한 동작과 관절 출력축 하중까지이며, 실제 접촉력과 끼워맞춤 공차는 검증하지 않았습니다.
 
 [경유점 좌표](data/pp_waypoints.csv) · [20개 자세와 관절 각도](data/joint_table.csv) · [그리퍼와 구속 모델](docs/model.md)
 
@@ -54,4 +68,4 @@ PASS: six local-TZ requests, 901 samples per joint, 0-18.5 s; committed results 
 | [results](results/README.md) | 원시 솔버 출력과 후처리 결과 |
 | [scripts](scripts/README.md) | 토크 계산·검사와 그래프 생성 방법 |
 | [docs](docs/README.md) | 과제 요구사항, 모델링 범위, 재현 절차, 정정 내역과 출처 |
-| [assets](assets/README.md) | 토크 비교 그래프, 시계열 그래프, 작업 순서 개념도 |
+| [assets](assets/README.md) | 관절 자세, 토크 비교와 시간 이력 |
