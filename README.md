@@ -1,8 +1,8 @@
 # UR3 조립 경로 설계와 관절 토크 해석
 
-스크류를 세우고 베어링을 끼우는 동안 어느 관절에 가장 큰 토크가 걸릴까요? 수업에서 제공한 UR3 CAD를 바탕으로 RecurDyn에서 6개 관절의 경로와 그리퍼 구속을 설계하고, Python으로 관절별 모멘트를 분석했습니다.
+수업에서 제공한 UR3 CAD로 스크류와 베어링을 조립하는 20개 자세를 설계했습니다. RecurDyn에서 6개 관절의 경로와 그리퍼 구속을 설정하고, Python으로 각 관절의 회전축과 출력 모멘트를 대조했습니다.
 
-**어깨 관절 J2의 최대 토크는 54.079 N·m**였습니다. 스크류를 들어 올리기 시작한 1.953초의 해석값입니다.
+**어깨 관절 J2에서 가장 큰 부하가 걸렸습니다.** 18.5초 동안 저장한 901개 시점에서 J2의 최대 토크는 **54.079 N·m**, 작업 전체의 실효 토크(RMS)는 **28.300 N·m**였습니다.
 
 [포트폴리오 PDF · 2쪽](docs/Portfolio.pdf) · [모델 정의](model/SystemDynamics_UR3_pick_place_screw_bearing.rmd) · [후처리 코드](scripts/postprocess_results.py) · [솔버 원본](results/solver/UR3_v81_clean_optimized.req)
 
@@ -18,7 +18,9 @@
 
 두 막대는 **동일한 18.5초 해석**의 901개 저장 시점을 비교한 결과입니다. J1과 J5는 처음부터 Z축을 사용했습니다.
 
-[마커와 토크 계산식](docs/torque_review.md) · [기존 계산표](data/original/motor_capacity_summary.csv) · [회전축 기준 계산표](results/motor_capacity_summary.csv)
+스크류를 잡고 대기한 1.932초에 J2 토크는 이미 49.190 N·m였습니다. 상승을 시작한 직후인 1.953초에 54.079 N·m로 **4.889 N·m** 더 커졌습니다. 자세를 유지하는 동안에도 큰 하중이 걸리는 구간입니다.
+
+[상승 전후 그래프와 계산 근거](docs/torque_review.md) · [6축 최대·실효 토크](results/cycle_torque.csv) · [정정 전 계산표](data/original/motor_capacity_summary.csv)
 
 <details>
 <summary>관절별 시간 이력과 최대 토크 발생 시각</summary>
@@ -51,10 +53,12 @@ Python 3.10 이상에서 아래 명령을 실행하면 원시 출력을 다시 �
 git clone https://github.com/ktw25079/System_Dynamics.git
 cd System_Dynamics
 python scripts/postprocess_results.py --check
+python scripts/cycle_torque.py --check
 ```
 
 ```text
 PASS: six local-TZ requests, 901 samples per joint, 0-18.5 s; committed results match
+PASS: six joint peaks and time-weighted RMS torques
 ```
 
 동작 재생이나 솔버 재실행에는 RecurDyn 2023과 원본 RDYN이 필요합니다. 수업에서 제공한 CAD의 재배포 권한이 불분명해 형상이 포함된 RDYN은 별도로 보관했습니다. [재해석 절차](docs/reproduction.md)
@@ -68,4 +72,4 @@ PASS: six local-TZ requests, 901 samples per joint, 0-18.5 s; committed results 
 | [results](results/README.md) | 원시 솔버 출력과 후처리 결과 |
 | [scripts](scripts/README.md) | 토크 계산·검사와 그래프 생성 방법 |
 | [docs](docs/README.md) | 과제 요구사항, 모델링 범위, 재현 절차, 정정 내역과 출처 |
-| [assets](assets/README.md) | 관절 자세, 토크 비교와 시간 이력 |
+| [assets](assets/README.md) | 관절 자세, 상승 구간의 부하와 6축 토크 이력 |
