@@ -12,6 +12,10 @@ J2·J3·J4·J6의 모멘트 성분을 TY에서 TZ로 바꿨습니다. 두 막대
 
 주황색 점은 절댓값이 가장 큰 시점입니다. 세로축 범위는 관절마다 다릅니다.
 
+<a href="../results/torque_timeseries.csv"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/shoulder-lift-dark.png"><img src="../assets/shoulder-lift.png" width="100%" alt="J2 상승 전 49.190, 상승 직후 54.079, 전체 작업 RMS 28.300 N·m"></picture></a>
+
+스크류를 들기 직전과 직후의 J2 표본을 표시했습니다. 점선은 18.5초 전체 작업의 실효 토크입니다. [산출 근거](../docs/torque_review.md)
+
 [그림 생성 방법](../scripts/README.md) · [기존 작업 순서 개념도](fig04_final_task_layout.png) · [프로젝트 개요](../README.md)
 
 기존 개념도는 작업 순서를 설명하기 위해 AI로 제작했습니다. 모델 형상과 해석 조건은 [모델 구성](../docs/model.md)에서 확인할 수 있습니다.
