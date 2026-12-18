@@ -7,7 +7,7 @@
 | 1 | [과제 조건](requirements.md) | 요구사항과 최종 구현의 대응 |
 | 2 | [모델 구성](model.md) | 링크·조인트·구속·모션과 모델링 범위 |
 | 3 | [재현 절차](reproduction.md) | RecurDyn 환경, 해석 설정과 동작 시각 |
-| 4 | [토크 검토](torque_review.md) | 로컬 TZ 선택과 N·m 환산 근거 |
+| 4 | [토크 검토](torque_review.md) | 로컬 TZ 선택, 스크류 상승 전후 부하와 6축 실효 토크 |
 | 5 | [정정 내역](errata.md) | 기존 보고서의 접촉 설명·축 선택·치수 수정 |
 | 출처 | [원본 파일 목록](source_manifest.json) | 보존 파일의 출처 경로와 SHA-256 |
 
