@@ -20,7 +20,10 @@
 
 두 막대는 **동일한 18.5초 해석**의 901개 저장 시점을 비교한 결과입니다. J1과 J5는 처음부터 Z축을 사용했습니다.
 
-스크류를 잡고 정지한 1.932초에 어깨 토크는 49.190 N·m였습니다. 상승 직후인 1.953초에는 4.889 N·m 더 커졌습니다. [질량과 무게중심으로 계산한 정지 토크](docs/torque_review.md#정지-토크를-손계산으로-대조)도 49.190 N·m로 일치했고, **그리퍼와 스크류가 그중 77.9%를 차지했습니다.**
+## 어깨 토크를 두 가지 방법으로 검산
+
+- **정지 자세**에서 부품별 중력 모멘트를 더한 값과 솔버 출력이 49.190 N·m로 일치했습니다. 이 중 77.9%는 그리퍼와 스크류의 무게에서 나왔습니다. [정지 토크 계산](docs/torque_review.md#정지-토크를-손계산으로-대조)
+- **스크류를 170 mm 들어 올리는 구간**에서는 각 부품을 질점으로 두고 무게중심의 가속도를 반영했습니다. 상승 직후 1.953초에 계산값은 53.681 N·m, 솔버 출력은 54.079 N·m였습니다. [51개 시점의 비교와 근사 범위](docs/torque_review.md#상승-구간의-토크를-질점-모델로-대조)
 
 [상승 전후 그래프와 계산 근거](docs/torque_review.md) · [6축 최대·실효 토크](results/cycle_torque.csv) · [정정 전 계산표](data/original/motor_capacity_summary.csv)
 
@@ -49,7 +52,7 @@
 
 ## 결과 다시 계산하기
 
-Python 3.10 이상에서 아래 명령을 실행하면 원시 출력과 저장된 토크를 비교하고, 파지 전후 중력 토크를 검산합니다. 추가 패키지는 필요 없습니다.
+Python 3.10 이상에서 아래 명령을 실행하면 원시 출력과 저장된 토크를 비교하고, 정지 토크와 상승 중 부하를 검산합니다. 추가 패키지는 필요 없습니다.
 
 ```bash
 git clone https://github.com/ktw25079/System_Dynamics.git
@@ -57,6 +60,7 @@ cd System_Dynamics
 python scripts/postprocess_results.py --check
 python scripts/cycle_torque.py --check
 python scripts/static_shoulder.py
+python scripts/lift_check.py
 ```
 
 ```text
@@ -64,6 +68,8 @@ PASS: six local-TZ requests, 901 samples per joint, 0-18.5 s; committed results 
 PASS: six joint peaks and time-weighted RMS torques
 ...
 PASS: static shoulder moments at nine stored instants
+...
+51 samples: mean absolute difference 0.0433, maximum 0.3981 N m
 ```
 
 동작 재생이나 솔버 재실행에는 RecurDyn 2023과 원본 RDYN이 필요합니다. 수업에서 제공한 CAD의 재배포 권한이 불분명해 형상이 포함된 RDYN은 별도로 보관했습니다. [재해석 절차](docs/reproduction.md)
