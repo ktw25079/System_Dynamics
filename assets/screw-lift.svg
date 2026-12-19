@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 500" width="680" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">UR3 스크류 상승 자세</title>
+  <desc id="desc">1.95초와 3.00초의 관절 중심을 X–Z 평면에 투영했다. 회색은 파지 직후, 파란색은 파지점이 170 mm 높아진 자세다.</desc>
+  <rect width="680" height="500" fill="#f5f9fd"/>
+  <g transform="translate(590 459) scale(1 -1)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-552 0H56" stroke="#c6d5e3" stroke-width="4"/>
+    <path d="M-46 0H44" stroke="#213d59" stroke-width="19"/>
+    <path d="M0 0V90L-11.62 155" stroke="#213d59" stroke-width="34"/>
+    <g stroke="#9eb4c9">
+      <polyline points="-10.57,155 -244.51,220.45 -450.26,255.22 -464.06,213.16 -467.37,171.26" stroke-width="17"/>
+      <path d="M-467.37 171.26L-461.55 166.82 -457 116.7" stroke-width="11"/>
+      <g stroke-width="8" fill="#f5f9fd">
+        <circle cx="-244.51" cy="220.45" r="18"/>
+        <circle cx="-450.26" cy="255.22" r="15"/>
+        <circle cx="-464.06" cy="213.16" r="11"/>
+        <circle cx="-467.37" cy="171.26" r="11"/>
+      </g>
+    </g>
+    <g stroke="#1267ae">
+      <polyline points="-11.62,155 -207.27,299.66 -379.49,418.53 -403.29,379 -425.28,339.83" stroke-width="24"/>
+      <path d="M-425.28 339.83L-443.71 336.23 -457 286.7" stroke="#213d59" stroke-width="13"/>
+      <g fill="white" stroke-width="10">
+        <circle cy="90" r="18"/>
+        <circle cx="-11.62" cy="155" r="26"/>
+        <circle cx="-207.27" cy="299.66" r="23"/>
+        <circle cx="-379.49" cy="418.53" r="19"/>
+        <circle cx="-403.29" cy="379" r="14"/>
+        <circle cx="-425.28" cy="339.83" r="14"/>
+      </g>
+    </g>
+    <g stroke="#cc590e">
+      <path d="M-532 116.7H-457M-532 286.7H-457" stroke-width="3.5" stroke-dasharray="8 9"/>
+      <path d="M-532 116.7V279M-549 260L-532 282 -515 260" stroke-width="10"/>
+      <circle cx="-457" cy="116.7" r="12" fill="#fff" stroke-width="6"/>
+      <circle cx="-457" cy="286.7" r="13" fill="#cc590e"/>
+    </g>
+  </g>
+  <text x="38" y="420" font-family="Arial,Helvetica,sans-serif" font-size="52" font-weight="700" fill="#a9460e">170 mm</text>
+</svg>
