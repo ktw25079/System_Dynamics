@@ -6,7 +6,7 @@
 
 결과는 [토크 시계열](../results/torque_timeseries.csv), [용량 요약](../results/motor_capacity_summary.csv), [검증 JSON](../results/verification.json)으로 저장합니다. 보관 실행의 J2 최대 토크는 **54.079 N·m**입니다.
 
-[정지 토크 검산](static_shoulder.py)은 모델의 링크별 질량과 무게중심을 파지 자세로 변환해 J2에 걸리는 중력 토크를 계산합니다. 파지 전 5개, 파지 후 4개 저장값을 각각 0.001 N·m 이내에서 대조합니다. [부품별 계산표](../docs/torque_review.md#정지-토크를-손계산으로-대조)
+[정지 토크 검산](static_shoulder.py)은 모델의 링크별 질량과 무게중심을 파지 자세로 변환해 J2에 걸리는 중력 토크를 계산합니다. 파지 전 5개, 파지 후 4개 저장값을 각각 0.001 N·m 이내에서 대조합니다. 또한 빈 그리퍼, 스크류 운반, 베어링 운반의 세 상태에서 손목에 실리는 질량을 출력합니다. [정지 토크](../docs/torque_review.md#정지-토크를-손계산으로-대조) · [가반하중 비교](../docs/torque_review.md#과제-모델과-실제-ur3의-가반하중)
 
 ## 실행 방법
 
