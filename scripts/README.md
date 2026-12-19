@@ -8,6 +8,8 @@
 
 [정지 토크 검산](static_shoulder.py)은 모델의 링크별 질량과 무게중심을 파지 자세로 변환해 J2에 걸리는 중력 토크를 계산합니다. 파지 전 5개, 파지 후 4개 저장값을 각각 0.001 N·m 이내에서 대조합니다. 또한 빈 그리퍼, 스크류 운반, 베어링 운반의 세 상태에서 손목에 실리는 질량을 출력합니다. [정지 토크](../docs/torque_review.md#정지-토크를-손계산으로-대조) · [가반하중 비교](../docs/torque_review.md#과제-모델과-실제-ur3의-가반하중)
 
+[상승 구간 대조](lift_check.py)는 스크류를 170 mm 들어 올릴 때의 접촉점 좌표를 양 끝 자세와 대조하고, 각 부품의 무게와 병진 가속도로 어깨 토크를 추정합니다. [계산식과 51개 시점의 비교](../docs/torque_review.md#상승-구간의-토크를-질점-모델로-대조)
+
 ## 실행 방법
 
 저장소 최상위에서 실행합니다.
@@ -16,6 +18,7 @@
 # 저장 결과와 재계산 결과의 일치 여부만 검사
 python3 scripts/postprocess_results.py --check
 python3 scripts/static_shoulder.py
+python3 scripts/lift_check.py
 
 # results/의 CSV 두 개와 검증 JSON을 다시 생성
 python3 scripts/postprocess_results.py
