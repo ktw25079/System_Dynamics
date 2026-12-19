@@ -53,6 +53,23 @@ def static_loads(model, pose):
         yield part["NAME"].strip("'"), mass, arm_mm, mass*g*arm_mm/1000
 
 
+def report_payload(model):
+    """Compare each tool + workpiece mass with the published UR3 rating."""
+    # Manufacturer references and limits of this comparison: docs/torque_review.md
+    rating_kg = 3.0
+    by_name = {}
+    for index in (11, 12, 14):
+        part = entity(model, "PART", index)
+        by_name[part["NAME"].strip("'")] = float(part["MASS"])
+    tool = by_name["Gripper2F85_Rigid_Single"]
+    # The screw and bearing are transported in separate operations.
+    for label, workpiece in (("empty", 0.0), ("screw", by_name["Screw_Custom_D56_H260"]),
+                             ("bearing", by_name["Bearing_Custom_ID64_OD84"])):
+        total = tool + workpiece
+        print(f"Model payload ({label}): {total:.4f} kg, "
+              f"{total/rating_kg:.2f} x UR3 rating ({rating_kg:.1f} kg)")
+
+
 def read_table(filename):
     with (ROOT / filename).open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
@@ -65,6 +82,7 @@ def main():
     if any(poses["screw_pick"][f"J{j}_deg"] != poses["screw_hold"][f"J{j}_deg"]
            for j in PIVOTS):
         raise ValueError("The pick and hold poses must coincide")
+    report_payload(model)
     loads = list(static_loads(model, poses["screw_hold"]))
     for name, mass, arm, moment in loads:
         print(f"{name:28s} {mass:.6f} kg  {arm:8.3f} mm  {moment:9.6f} N m")
