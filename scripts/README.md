@@ -51,7 +51,7 @@ python3 scripts/cycle_torque.py --check
 
 [작업 자세](plot_poses.py)는 RMD의 관절 중심과 20개 자세의 관절각으로 공구 끝점과 파지점을 복원합니다. 두 좌표의 각 성분을 저장된 값과 대조해 차이가 0.00001 mm를 넘으면 중단합니다.
 
-[최대 토크 비교](plot_torque_comparison.py)는 정정 전후의 요약 CSV를, [토크 시간 이력](plot_torque.py)은 저장된 TZ 시계열을 읽습니다. 각 스크립트는 밝은 화면과 어두운 화면용 PNG를 함께 만듭니다.
+[최대 토크 비교](plot_torque_comparison.py)는 정정 전후의 요약 CSV를, [토크 시간 이력](plot_torque.py)은 저장된 TZ 시계열을 읽습니다. [상승 토크 대조](plot_lift_comparison.py)는 같은 51개 시점에서 두 계산의 토크를 겹쳐 그리고, RecurDyn에서 질점 모델 값을 뺀 차이를 아래에 표시합니다. 각 스크립트는 밝은 화면과 어두운 화면용 PNG를 함께 만듭니다.
 
 ~~~bash
 python3 -m pip install matplotlib numpy
@@ -59,6 +59,7 @@ python3 scripts/plot_poses.py
 python3 scripts/plot_torque_comparison.py
 python3 scripts/plot_torque.py
 python3 scripts/plot_shoulder.py
+python3 scripts/plot_lift_comparison.py
 ~~~
 
 그림을 만들 때는 맑은 고딕이나 Noto Sans CJK KR 등 [지원하는 한글 글꼴](plot_style.py)이 필요합니다.
