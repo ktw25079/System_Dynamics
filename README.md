@@ -4,7 +4,7 @@
 
 18.5초 해석에서 가장 큰 토크가 걸린 곳은 **어깨 관절 J2**였습니다. 901개 시점에서 구한 최대 토크는 **54.079 N·m**, 한 주기의 실효 토크는 **28.300 N·m**였습니다.
 
-스크류를 잡았을 때 그리퍼와 스크류의 합산 질량은 **9.54 kg**으로, 실제 UR3의 정격 가반하중 3 kg을 넘습니다. 아래 토크는 과제 모델의 질량을 적용한 결과입니다. [작업별 하중과 제조사 사양 비교](docs/torque_review.md#과제-모델과-실제-ur3의-가반하중)
+모델에서는 그리퍼와 스크류를 합쳐 **9.54 kg**을 들어 올립니다. 실제 UR3의 정격 가반하중 3 kg을 넘어, 아래 결과는 과제 모델에만 적용됩니다. [작업별 하중과 설계 대안](docs/torque_review.md#과제-모델과-실제-ur3의-가반하중)
 
 [포트폴리오 PDF · 2쪽](docs/Portfolio.pdf) · [모델 정의](model/SystemDynamics_UR3_pick_place_screw_bearing.rmd) · [후처리 코드](scripts/postprocess_results.py) · [솔버 원본](results/solver/UR3_v81_clean_optimized.req)
 
@@ -23,7 +23,11 @@
 ## 어깨 토크를 두 가지 방법으로 검산
 
 - **정지 자세**에서 부품별 중력 모멘트를 더한 값과 솔버 출력이 49.190 N·m로 일치했습니다. 이 중 77.9%는 그리퍼와 스크류의 무게에서 나왔습니다. [정지 토크 계산](docs/torque_review.md#정지-토크를-손계산으로-대조)
-- **스크류를 170 mm 들어 올리는 구간**에서는 각 부품을 질점으로 두고 무게중심의 가속도를 반영했습니다. 상승 직후 1.953초에 계산값은 53.681 N·m, 솔버 출력은 54.079 N·m였습니다. [51개 시점의 비교와 근사 범위](docs/torque_review.md#상승-구간의-토크를-질점-모델로-대조)
+- **스크류를 170 mm 들어 올릴 때** 각 부품을 질점으로 두고 무게중심의 가속도를 반영했습니다. 상승 직후 1.953초에 계산값은 53.681 N·m, 솔버 출력은 54.079 N·m였습니다.
+
+<a href="docs/torque_review.md#상승-구간의-토크를-질점-모델로-대조"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lift-comparison-dark.png"><img src="assets/lift-comparison.png" width="100%" alt="상승 구간 51개 시점의 어깨 토크와 두 모델의 차이. 상승 직후 0.398 N·m로 차이가 가장 큼"></picture></a>
+
+전체 토크를 그리면 두 결과가 거의 겹칩니다. 차이만 따로 그려 보니 첫 표본에서 **0.398 N·m** 차이가 났습니다. 최대 토크의 0.74%지만, 상승 직전보다 늘어난 4.889 N·m를 기준으로 하면 8.14%입니다. [비교 기준과 생략한 항목](docs/torque_review.md#상승-구간의-토크를-질점-모델로-대조)
 
 [상승 전후 그래프와 계산 근거](docs/torque_review.md) · [6축 최대·실효 토크](results/cycle_torque.csv) · [정정 전 계산표](data/original/motor_capacity_summary.csv)
 
