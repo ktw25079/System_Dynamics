@@ -67,7 +67,12 @@ def report_payload(model):
                              ("bearing", by_name["Bearing_Custom_ID64_OD84"])):
         total = tool + workpiece
         print(f"Model payload ({label}): {total:.4f} kg, "
-              f"{total/rating_kg:.2f} x UR3 rating ({rating_kg:.1f} kg)")
+              f"{total/rating_kg:.2f} x UR3 rating ({rating_kg:.1f} kg), "
+              f"excess {total-rating_kg:.4f} kg")
+        if workpiece > rating_kg:
+            print(f"  Workpiece alone exceeds rating by {workpiece-rating_kg:.4f} kg")
+        else:
+            print(f"  Mass left for tooling: {rating_kg-workpiece:.4f} kg")
 
 
 def read_table(filename):
