@@ -63,3 +63,15 @@ python3 scripts/plot_lift_comparison.py
 ~~~
 
 그림을 만들 때는 맑은 고딕이나 Noto Sans CJK KR 등 [지원하는 한글 글꼴](plot_style.py)이 필요합니다.
+
+## 베어링 하강 경로
+
+[경로 계산](check_descent.py)은 NumPy를 사용합니다. [Plot 읽기](read_plot.py)는 이 저장본의 단위와 채널명을 확인하고 901행 중 하강 구간의 87개 시점을 선택할 수 있게 합니다. 관절각과 구속 상태를 대조하고, 부품 중심과 파지점의 편차를 따로 구합니다.
+
+~~~bash
+python3 -m pip install numpy matplotlib
+python3 scripts/check_descent.py
+python3 scripts/plot_descent.py
+~~~
+
+첫 번째 스크립트는 [저장된 표](../results/descent.csv)와 계산 결과를 비교합니다. 표를 다시 만들 때만 명령 끝에 `--write`를 붙입니다. [그래프 생성](plot_descent.py)은 두 테마의 PNG를 저장합니다. [원본과 보정안 비교](../docs/descent.md)
