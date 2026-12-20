@@ -67,24 +67,46 @@ def setup():
     return start, end, moments
 
 
-def main():
+def compare_lift():
+    """Return the last pre-lift sample and a common time grid for both models."""
     start, end, moments = setup()
-    samples = [(float(r["time_s"]), float(r["axis_torque_Nm"]))
-               for r in read_table("results/torque_timeseries.csv")
-               if r["joint"] == "J2_Shoulder" and r["axis_component"] == "TZ"
-               and start < float(r["time_s"]) < end]
-    if len(samples) != 51 or any(b[0] <= a[0] for a, b in zip(samples, samples[1:])):
-        raise ValueError("Expected 51 ordered shoulder samples inside the screw lift")
-    errors = []
-    for t, solver in samples:
+    joint = [(float(r["time_s"]), float(r["axis_torque_Nm"]))
+             for r in read_table("results/torque_timeseries.csv")
+             if r["joint"] == "J2_Shoulder" and r["axis_component"] == "TZ"]
+    if len(joint) != 901 or any(b[0] <= a[0] for a, b in zip(joint, joint[1:])):
+        raise ValueError("Expected 901 ordered J2 samples")
+    baseline = max((t, v) for t, v in joint if t < start)
+    rows = []
+    for t, solver in joint:
+        if not start < t < end:
+            continue
         weight, motion = moments(t, 0.0001)
-        estimate = weight + motion
-        if not isclose(estimate, sum(moments(t, 0.00005)), abs_tol=1e-5):
+        if not isclose(weight + motion, sum(moments(t, 0.00005)), abs_tol=1e-5):
             raise ValueError("Unstable numerical differentiation")
-        errors.append(abs(estimate-solver))
+        rows.append((t, solver, weight, motion))
+    if len(rows) != 51 or rows[0][:2] != max(joint, key=lambda p: abs(p[1])):
+        raise ValueError("Check archived lift interval and peak timing")
+    return baseline, rows
+
+
+def main():
+    (t0, hold), rows = compare_lift()
+    errors = []
+    for t, solver, weight, motion in rows:
+        estimate = weight + motion
+        errors.append(abs(estimate - solver))
         print(f"{t:.3f} s  gravity {weight:.4f}  motion {motion:.4f}  "
               f"estimate {estimate:.4f}  solver {solver:.4f} N m")
-    print(f"{len(samples)} samples: mean absolute difference {sum(errors)/len(errors):.4f}, "
+
+    t1, peak = rows[0][:2]
+    rise = peak - hold
+    if rise <= 0 or errors[0] != max(errors):
+        raise ValueError("Unexpected J2 rise or time of maximum difference")
+    # This rise is the change in solver output, not an isolated inertia term.
+    print(f"{t0:.3f} to {t1:.3f} s: solver rise {rise:.4f} N m")
+    print(f"First difference / peak: {100*errors[0]/abs(peak):.2f}%  "
+          f"first difference / rise: {100*errors[0]/rise:.2f}%")
+    print(f"{len(rows)} samples: mean absolute difference {sum(errors)/len(errors):.4f}, "
           f"maximum {max(errors):.4f} N m")
 
 
