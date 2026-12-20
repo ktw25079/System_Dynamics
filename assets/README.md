@@ -16,6 +16,10 @@ J2·J3·J4·J6의 모멘트 성분을 TY에서 TZ로 바꿨습니다. 두 막대
 
 스크류를 들기 직전과 직후의 J2 표본을 표시했습니다. 점선은 18.5초 전체 작업의 실효 토크입니다. [산출 근거](../docs/torque_review.md)
 
+<a href="../scripts/plot_lift_comparison.py"><picture><source media="(prefers-color-scheme: dark)" srcset="lift-comparison-dark.png"><img src="lift-comparison.png" width="100%" alt="스크류 상승 구간의 어깨 토크와 솔버에서 질점 모델을 뺀 차이"></picture></a>
+
+위 그래프는 스크류 상승 구간의 51개 시점에서 어깨 토크를 대조한 결과입니다. 아래 그래프는 솔버에서 질점 모델을 뺀 값으로, 상승 직후 1.953초에서 차이가 가장 큽니다. [두 모델의 차이와 계산 가정](../docs/torque_review.md#상승-구간의-토크를-질점-모델로-대조)
+
 [그림 생성 방법](../scripts/README.md) · [기존 작업 순서 개념도](fig04_final_task_layout.png) · [프로젝트 개요](../README.md)
 
 기존 개념도는 작업 순서를 설명하기 위해 AI로 제작했습니다. 모델 형상과 해석 조건은 [모델 구성](../docs/model.md)에서 확인할 수 있습니다.
