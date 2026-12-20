@@ -8,6 +8,7 @@
 | [motor_capacity_summary.csv](motor_capacity_summary.csv) | 관절별 최대 토크·발생 시각·안전율 적용값 |
 | [torque_timeseries.csv](torque_timeseries.csv) | 시각별 로컬 회전축 토크와 힘·모멘트 합력 |
 | [verification.json](verification.json) | 단위·샘플 수·입력 SHA-256·해석 한계 |
+| [descent.csv](descent.csv) | [하강 구간](../docs/descent.md)의 부품 좌표, 파지점 복원과 보정안 비교 87건 |
 | [solver/](solver/) | 기존 최종 실행의 REQ·RMD·RAN·RAD·RPLT 원시 파일 |
 
 ## 저장 결과 확인
