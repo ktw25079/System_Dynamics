@@ -9,6 +9,8 @@
 | [clearance_audit.csv](clearance_audit.csv) | 지정 형상·목표 위치의 여유 검토 | 전 경로 충돌 검사와 구분 |
 | [original/](original/) | 정정 전 토크 시계열·용량 요약 | 이력 보존용, 현재 결과는 아래 링크 사용 |
 
+기하 검토표에서 동축 정렬의 목표 편차 0 mm는 입력 조건입니다. [원본 Plot의 두 부품 좌표](../results/descent.csv)로 계산한 하강 중 최대 수평 중심 거리는 3.103 mm입니다. [하강 경로 분석](../docs/descent.md)
+
 CSV의 위치를 고치는 것만으로 모델의 STEP 모션이 자동 갱신되지는 않습니다. 최종 모델과 입력의 관계는 [모델 구성](../docs/model.md)을 참고하세요.
 
 [현재 토크 결과](../results/README.md) · [정정 내역](../docs/errata.md) · [프로젝트 개요](../README.md)
