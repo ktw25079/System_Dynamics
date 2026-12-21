@@ -72,6 +72,9 @@ python3 scripts/plot_lift_comparison.py
 python3 -m pip install numpy matplotlib
 python3 scripts/check_descent.py
 python3 scripts/plot_descent.py
+python3 scripts/check_insertion.py
+python3 scripts/plot_insertion.py
 ~~~
 
-첫 번째 스크립트는 [저장된 표](../results/descent.csv)와 계산 결과를 비교합니다. 표를 다시 만들 때만 명령 끝에 `--write`를 붙입니다. [그래프 생성](plot_descent.py)은 두 테마의 PNG를 저장합니다. [원본과 보정안 비교](../docs/descent.md)
+첫 번째 스크립트는 [저장된 표](../results/descent.csv)와 계산 결과를 비교합니다. 표를 다시 만들 때만 명령 끝에 `--write`를 붙입니다. [그래프 생성](plot_descent.py)은 두 테마의 PNG를 저장합니다.
+[삽입 검사](check_insertion.py)는 J3의 각가속도를 구하고 원본 Plot의 두 부품 자세와 높이에서 진입 구간을 찾습니다. [비교 그래프](plot_insertion.py)는 각가속도와 폭 10 mm를 가정한 반경 여유를 그립니다. [원본과 보정안 비교](../docs/descent.md)
